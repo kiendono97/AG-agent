@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kiendono97/AG-agent/schemas/hypothesis_registry.schema.json",
+  "title": "HypothesisRegistry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated_at", "hypotheses"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "statement",
+          "status",
+          "linked_aim",
+          "supporting_evidence_ids",
+          "supporting_analysis_ids",
+          "competing_explanations",
+          "decisive_validation_or_falsification_reason"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^H-(AIM|EXP|RET)-[0-9]{3}$" },
+          "title": { "type": "string", "minLength": 5 },
+          "statement": { "type": "string", "minLength": 15 },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified_computational_tier1",
+              "active_wet_lab_testing",
+              "exploratory_tier3_pending",
+              "downgraded_scope_restricted",
+              "retracted_do_not_revive"
+            ]
+          },
+          "linked_aim": { "type": "string" },
+          "supporting_evidence_ids": { "type": "array", "items": { "type": "string" } },
+          "contradicting_or_limiting_evidence_ids": { "type": "array", "items": { "type": "string" } },
+          "supporting_analysis_ids": { "type": "array", "items": { "type": "string" } },
+          "competing_explanations": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "decisive_validation_or_falsification_reason": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  }
+}

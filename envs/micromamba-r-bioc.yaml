@@ -1,0 +1,20 @@
+name: r-bioc
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base>=4.4
+  - r-biocmanager
+  - bioconductor-deseq2
+  - bioconductor-edger
+  - bioconductor-limma
+  - bioconductor-fgsea
+  - bioconductor-genomicranges
+  - bioconductor-iranges
+  - bioconductor-s4vectors
+  - bioconductor-biocparallel
+  - bioconductor-geoquery
+  - bioconductor-biobase
+  - r-ggplot2
+  - r-jsonlite
+  - r-matrixstats

@@ -1,0 +1,22 @@
+# Reproducible Tier-3 HPC / Container Mirror for Biomedical Research OS
+FROM mambaorg/micromamba:2.0.5-ubuntu24.04
+
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git curl jq ripgrep ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
+USER $MAMBA_USER
+COPY --chown=$MAMBA_USER:$MAMBA_USER micromamba-r-bioc.yaml /tmp/env.yaml
+RUN micromamba install -y -n base -f /tmp/env.yaml && \
+    micromamba clean --all --yes
+
+COPY --chown=$MAMBA_USER:$MAMBA_USER --from=ghcr.io/astral-sh/uv:0.13.9 /uv /usr/local/bin/uv
+WORKDIR /workspace
+COPY --chown=$MAMBA_USER:$MAMBA_USER pyproject.toml uv.lock* /workspace/envs/
+RUN uv sync --frozen --directory /workspace/envs || uv sync --directory /workspace/envs
+
+ENV PYTHONHASHSEED=42 \
+    OMP_NUM_THREADS=2 \
+    OPENBLAS_NUM_THREADS=2 \
+    MKL_NUM_THREADS=2

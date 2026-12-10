@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kiendono97/AG-agent/schemas/mechanistic_evidence.schema.json",
+  "title": "MechanisticEvidenceRecord",
+  "description": "Strict 9-field experimental claim schema required by Scientific Research Operating Instruction §4.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "biological_system",
+    "genotype_perturbation",
+    "stimulus_conditions",
+    "groups_and_controls",
+    "methods_and_readouts",
+    "observed_results",
+    "authors_interpretation",
+    "independent_assessment",
+    "source"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^MED-[0-9]{4}-[0-9]{4}$"
+    },
+    "biological_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["species", "tissue_or_model", "cell_type", "differentiation_or_disease_state"],
+      "properties": {
+        "species": { "type": "string", "minLength": 2 },
+        "strain_or_cohort": { "type": "string" },
+        "tissue_or_model": { "type": "string", "minLength": 2 },
+        "cell_type": { "type": "string", "minLength": 2 },
+        "differentiation_or_disease_state": { "type": "string", "minLength": 2 }
+      }
+    },
+    "genotype_perturbation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["perturbation_type", "target", "details"],
+      "properties": {
+        "perturbation_type": {
+          "type": "string",
+          "enum": ["none_observational", "knockout", "conditional_knockout", "siRNA_shRNA_knockdown", "pharmacological", "overexpression_rescue", "cytokine_or_ligand_challenge", "multi_perturbation"]
+        },
+        "target": { "type": "string", "minLength": 1 },
+        "details": { "type": "string", "minLength": 3 }
+      }
+    },
+    "stimulus_conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent", "concentration", "duration"],
+      "properties": {
+        "agent": { "type": "string", "minLength": 1 },
+        "concentration": { "type": "string", "minLength": 1 },
+        "duration": { "type": "string", "minLength": 1 }
+      }
+    },
+    "groups_and_controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["experimental_groups", "controls", "biological_replicates", "pairing_design"],
+      "properties": {
+        "experimental_groups": { "type": "string", "minLength": 2 },
+        "controls": { "type": "string", "minLength": 2 },
+        "biological_replicates": { "type": "string", "minLength": 1 },
+        "pairing_design": {
+          "type": "string",
+          "enum": ["donor_paired", "unpaired_independent", "longitudinal_paired", "single_replicate_screen", "not_reported_or_unverified"]
+        }
+      }
+    },
+    "methods_and_readouts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assays", "readouts", "measurement_level"],
+      "properties": {
+        "assays": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "readouts": { "type": "string", "minLength": 2 },
+        "measurement_level": {
+          "type": "string",
+          "enum": [
+            "gene_total_mrna",
+            "isoform_em_inferred",
+            "isoform_direct_junction_or_longread",
+            "protein_total",
+            "protein_compartment_fractionated",
+            "chromatin_occupancy_or_histone",
+            "functional_cellular_or_clinical_phenotype",
+            "multi_modal_mrna_and_protein"
+          ]
+        }
+      }
+    },
+    "observed_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "effect_size_and_stats"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 10 },
+        "effect_size_and_stats": { "type": "string", "minLength": 2 }
+      }
+    },
+    "authors_interpretation": {
+      "type": "string",
+      "minLength": 10
+    },
+    "independent_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["critical_interpretation", "limitations_and_confounders", "evidence_tier", "causality_support"],
+      "properties": {
+        "critical_interpretation": { "type": "string", "minLength": 10 },
+        "limitations_and_confounders": { "type": "string", "minLength": 10 },
+        "evidence_tier": {
+          "type": "string",
+          "enum": [
+            "Tier_1_Direct_WetLab_Primary",
+            "Tier_1_FDR05_or_DonorPaired_Omics",
+            "Tier_2_Nominal_or_Directional",
+            "Tier_3_Exploratory_Screen_or_Proxy",
+            "Hypothesis_Unverified"
+          ]
+        },
+        "causality_support": {
+          "type": "string",
+          "enum": [
+            "necessity",
+            "sufficiency",
+            "necessity_and_sufficiency",
+            "direct_physical_occupancy",
+            "deconfounded_association",
+            "confounded_or_bulk_proxy",
+            "null_or_contradictory"
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first_author", "year", "journal", "publication_status", "exact_location", "verification_status"],
+      "properties": {
+        "pmid": { "type": ["string", "null"], "pattern": "^[0-9]+$" },
+        "pmcid": { "type": ["string", "null"], "pattern": "^PMC[0-9]+$" },
+        "doi": { "type": ["string", "null"], "minLength": 5 },
+        "first_author": { "type": "string", "minLength": 2 },
+        "year": { "type": "integer", "minimum": 1950, "maximum": 2035 },
+        "journal": { "type": "string", "minLength": 2 },
+        "publication_status": {
+          "type": "string",
+          "enum": ["peer_reviewed", "reviewed_preprint", "preprint_unreviewed", "public_repository_release"]
+        },
+        "exact_location": { "type": "string", "minLength": 3 },
+        "dataset_accessions": { "type": "array", "items": { "type": "string" } },
+        "verification_status": {
+          "type": "string",
+          "enum": ["verified_live_api_and_pmc_fulltext", "verified_live_api_abstract_and_data", "verified_live_api_metadata_only"]
+        }
+      }
+    }
+  }
+}

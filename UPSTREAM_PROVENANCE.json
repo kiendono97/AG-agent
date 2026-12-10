@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-12-10T13:18:00Z",
+  "plugin_name": "biomedical-research-os",
+  "repository": "https://github.com/kiendono97/AG-agent",
+  "license_policy": "Only OSI-approved permissive upstreams (Apache-2.0, MIT) and CC-BY-4.0 documentation are vendored or adapted. NonCommercial/ShareAlike (CC BY-NC-SA 4.0) and unlicensed repositories were explicitly excluded after license audit.",
+  "upstreams": [
+    {
+      "repository": "google-deepmind/science-skills",
+      "url": "https://github.com/google-deepmind/science-skills",
+      "commit_sha": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+      "spdx_license": "Apache-2.0 AND CC-BY-4.0",
+      "integration_mode": "vendored_subset_26_skills",
+      "skills": [
+        "uv",
+        "credentials",
+        "workflow_skill_creator",
+        "pubmed_database",
+        "literature_search_europepmc",
+        "literature_search_biorxiv",
+        "literature_search_openalex",
+        "clinical_trials_database",
+        "ensembl_database",
+        "ncbi_sequence_fetch",
+        "gtex_database",
+        "encode_ccres_database",
+        "jaspar_database",
+        "unibind_database",
+        "ucsc_conservation_and_tfbs",
+        "embl_ebi_ols",
+        "alphagenome_single_variant_analysis",
+        "alphagenome_variant_impact_score",
+        "uniprot_database",
+        "human_protein_atlas_database",
+        "reactome_database",
+        "quickgo_database",
+        "string_database",
+        "opentargets_database",
+        "interpro_database",
+        "alphafold_database_fetch_and_analyze"
+      ]
+    },
+    {
+      "repository": "kiendono97/bioinformatics-compute-engine",
+      "url": "https://github.com/kiendono97/bioinformatics-compute-engine",
+      "commit_sha": "02a78cba832752a05602a14e70376a53930b6a75",
+      "spdx_license": "MIT",
+      "integration_mode": "local_compute_engine_wrapped_by_skill",
+      "skills": ["bio-compute-engine"]
+    },
+    {
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "commit_sha": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+      "spdx_license": "MIT",
+      "integration_mode": "conceptual_and_procedural_adaptation",
+      "adapted_into": [
+        "scrna-pseudobulk-rigor",
+        "biostatistics-qc-audit",
+        "wetlab-experimental-design",
+        "independent-forensic-reviewer"
+      ]
+    },
+    {
+      "repository": "GPTomics/bioSkills",
+      "url": "https://github.com/GPTomics/bioSkills",
+      "commit_sha": "d91ed3d563019e649dc854c56ccd62551359488a",
+      "spdx_license": "MIT",
+      "integration_mode": "conceptual_and_procedural_adaptation",
+      "adapted_into": [
+        "isoform-cisreg-epigenomics",
+        "spatial-compartment-rigor",
+        "biostatistics-qc-audit"
+      ]
+    },
+    {
+      "repository": "swaruplab/operon",
+      "url": "https://github.com/swaruplab/operon",
+      "commit_sha": "313661c6343ee05d86215e8bdd05f1276711292d",
+      "spdx_license": "MIT",
+      "integration_mode": "protocol_structure_reference",
+      "adapted_into": ["scrna-pseudobulk-rigor", "isoform-cisreg-epigenomics"]
+    },
+    {
+      "repository": "ClawBio/ClawBio",
+      "url": "https://github.com/ClawBio/ClawBio",
+      "commit_sha": "4c84775e625d767b5fd13d83d50784410231c963",
+      "spdx_license": "MIT",
+      "integration_mode": "local_reproducibility_contract_reference",
+      "adapted_into": ["bio-compute-engine", "independent-forensic-reviewer"]
+    }
+  ],
+  "excluded_repositories": [
+    {
+      "repository": "stjudecab/CAB-aiSkills",
+      "reason": "Licensed under CC BY-NC-SA 4.0 (NonCommercial-ShareAlike incompatible with Apache-2.0/MIT distribution)."
+    },
+    {
+      "repository": "anthropics/life-sciences",
+      "reason": "No root OSI license detected via GitHub License API (HTTP 404)."
+    },
+    {
+      "repository": "openai/plugins",
+      "reason": "No root OSI license detected via GitHub License API (HTTP 404)."
+    }
+  ]
+}
