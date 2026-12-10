@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kiendono97/AG-agent/schemas/dataset_registry.schema.json",
+  "title": "DatasetRegistry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated_at", "datasets"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "datasets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dataset_id",
+          "accession",
+          "source_db",
+          "species",
+          "genome_build",
+          "assay",
+          "measurement_level",
+          "biological_context",
+          "sample_structure",
+          "privacy_class",
+          "used_in_modules"
+        ],
+        "properties": {
+          "dataset_id": { "type": "string", "pattern": "^DS-[A-Z0-9_-]+$" },
+          "accession": { "type": "string", "minLength": 2 },
+          "source_db": { "type": "string", "enum": ["NCBI_GEO", "ENCODE", "GTEx", "ArrayExpress", "SRA", "Private_Internal"] },
+          "reference_pmid_or_doi": { "type": "string" },
+          "species": { "type": "string", "enum": ["Homo sapiens", "Mus musculus", "Multi-species"] },
+          "genome_build": { "type": "string", "enum": ["GRCh38/hg38", "GRCh37/hg19", "GRCm38/mm10", "GRCm39/mm39", "Microarray_Probe_Annotated", "Transcriptome_GENCODE_V29", "Transcriptome_GENCODE_V26"] },
+          "assay": { "type": "string" },
+          "measurement_level": {
+            "type": "string",
+            "enum": ["gene_total_mrna", "isoform_em_inferred", "chromatin_peaks_macs2", "spatial_visium_spots", "scrna_umi_counts"]
+          },
+          "biological_context": { "type": "string" },
+          "sample_structure": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["n_raw_libraries_or_sections", "n_unique_biological_donors_or_replicates", "paired_design", "notes"],
+            "properties": {
+              "n_raw_libraries_or_sections": { "type": ["integer", "string"] },
+              "n_unique_biological_donors_or_replicates": { "type": ["integer", "string"] },
+              "paired_design": { "type": "boolean" },
+              "notes": { "type": "string" }
+            }
+          },
+          "privacy_class": { "type": "string", "enum": ["public_open", "controlled_access", "private_unpublished"] },
+          "raw_sha256_manifest": { "type": ["string", "null"] },
+          "used_in_modules": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    }
+  }
+}

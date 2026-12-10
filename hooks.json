@@ -1,0 +1,27 @@
+{
+  "research-os-session-recovery": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./tools/hook_guards.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "research-os-safety-gate": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_to_file|replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./tools/hook_guards.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

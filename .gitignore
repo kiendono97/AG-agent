@@ -1,0 +1,43 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+envs/.venv/
+.pytest_cache/
+.ruff_cache/
+
+# R & Bioconductor
+.Rhistory
+.RData
+.Rproj.user/
+.Rlib/
+
+# Secrets, tokens & local environment variables (NEVER COMMIT)
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*secret*
+
+# Raw or large biomedical datasets (NEVER COMMIT TO PUBLIC PLUGIN REPO)
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.bam
+*.bai
+*.cram
+*.sra
+*.tar
+*.tar.gz
+*.h5
+*.h5ad
+*.rds
+*.rda
+
+# Temporary scratch outputs
+tmp_*/
+scratch/
+.licenses/
